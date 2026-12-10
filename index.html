@@ -228,7 +228,7 @@
       padding: 10px 13px;
       border-radius: 13px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     .search-input:focus, .select-filter:focus, .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -426,7 +426,7 @@
       border-color: var(--border-strong);
     }
 
-    /* Series Progress */
+    /* Series Progress & Season Pills */
     .series-box {
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -435,6 +435,34 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+
+    .season-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .season-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .season-pill.done {
+      background: var(--success-soft);
+      border-color: color-mix(in srgb, var(--success) 32%, transparent);
+      color: var(--success);
+    }
+
+    .season-pill.current {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
     }
 
     .series-header {
@@ -512,6 +540,29 @@
 
     .btn-ep:active {
       transform: scale(0.93);
+    }
+
+    .season-end-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .btn-next-season {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-next-season:active {
+      transform: scale(0.97);
     }
 
     /* Side-by-Side Ratings */
@@ -742,10 +793,116 @@
       gap: 10px;
     }
 
-    .three-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+    /* Multi-season Editor in Modal */
+    .seasons-editor-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seasons-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .season-rows-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+    }
+
+    .season-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 8px;
+    }
+
+    .season-check-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .season-check-btn.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .season-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      min-width: 26px;
+      color: var(--text);
+    }
+
+    .season-num-input {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .season-num-input:focus {
+      border-color: var(--primary);
+    }
+
+    .season-sep {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .season-remove-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-add-season {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer;
     }
 
     /* 1-Tap Star Rating Editor */
@@ -1037,23 +1194,14 @@
           </select>
         </div>
 
-        <!-- Campos exclusivos para Série -->
-        <div id="seriesFields" style="display:none; flex-direction:column; gap:8px; background:var(--bg-input); padding:12px; border-radius:14px; border:1px solid var(--border);">
-          <span class="form-label" style="color:var(--text);">Controle de Episódios</span>
-          <div class="three-col">
-            <div class="form-group">
-              <label class="form-label">Temporada</label>
-              <input type="number" id="temporada" class="form-input" min="1" value="1" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Ep. Assistido</label>
-              <input type="number" id="ep_atual" class="form-input" min="0" value="0" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Total Eps.</label>
-              <input type="number" id="ep_total" class="form-input" min="1" value="10" />
-            </div>
+        <!-- Controle por Temporada (exibido quando Tipo = Série) -->
+        <div id="seriesFields" class="seasons-editor-box" style="display:none;">
+          <div class="seasons-editor-header">
+            <span class="form-label" style="color:var(--text);">Temporadas & Episódios</span>
+            <span style="font-size:0.7rem; color:var(--text-muted);">Toque no ✓ para concluir</span>
           </div>
+          <div class="season-rows-list" id="seasonRowsList"></div>
+          <button type="button" class="btn-add-season" onclick="addModalSeason()">+ Adicionar temporada</button>
         </div>
 
         <!-- Avaliações Lado a Lado com Toque Rápido -->
@@ -1169,6 +1317,7 @@
     let currentTypeFilter = 'all';
     let isInitialLoading = false;
     let spinTimer = null;
+    let modalSeasons = [];
 
     let config = {
       name1: 'Flávio',
@@ -1238,11 +1387,61 @@
       document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
     }
 
+    // =========================================================================
+    // CONTROLE POR TEMPORADAS (Compatível com a coluna "temporada" da planilha)
+    // Formato na planilha: "T1:12/12 | T2:12/12 | T3:9/12"
+    // =========================================================================
+    function serializeSeasons(seasons) {
+      return seasons.map(s => `T${s.num}:${s.watched}/${s.total}`).join(' | ');
+    }
+
+    function parseSeasons(raw) {
+      if (Array.isArray(raw.seasons) && raw.seasons.length > 0) {
+        return raw.seasons.map((s, idx) => {
+          const total = Math.max(1, Number(s.total) || 10);
+          const watched = Math.max(0, Math.min(total, Number(s.watched) || 0));
+          return { num: idx + 1, watched, total };
+        });
+      }
+
+      const tempStr = String(raw.temporada || '').trim();
+      const regex = /T(\d+):(\d+)\/(\d+)/g;
+      const parsed = [];
+      let match;
+      while ((match = regex.exec(tempStr)) !== null) {
+        const total = Math.max(1, Number(match[3]) || 10);
+        const watched = Math.max(0, Math.min(total, Number(match[2]) || 0));
+        parsed.push({ num: parsed.length + 1, watched, total });
+      }
+      if (parsed.length > 0) return parsed;
+
+      // Compatibilidade com séries salvas na v1/v2 (número único)
+      const num = Math.max(1, Number(raw.temporada) || 1);
+      const total = Math.max(1, Number(raw.ep_total) || 10);
+      const watched = Math.max(0, Math.min(total, Number(raw.ep_atual) || 0));
+      return [{ num, watched, total }];
+    }
+
+    function getActiveSeasonIndex(seasons) {
+      const idx = seasons.findIndex(s => s.watched < s.total);
+      return idx !== -1 ? idx : seasons.length - 1;
+    }
+
+    function syncSeasonSummaryFields(item) {
+      const seasons = parseSeasons(item);
+      const active = seasons[getActiveSeasonIndex(seasons)];
+      item.seasons = seasons;
+      item.temporada = serializeSeasons(seasons);
+      item.ep_atual = active.watched;
+      item.ep_total = active.total;
+      return item;
+    }
+
     // Persistência Local + Planilha Google
     function loadLocalItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) items = JSON.parse(raw);
+        if (raw) items = JSON.parse(raw).map(normalizeItem);
       } catch (e) {
         items = [];
       }
@@ -1307,15 +1506,16 @@
     }
 
     function normalizeItem(raw) {
-      return {
+      const base = {
         id: String(raw.id),
         titulo: String(raw.titulo || ''),
         tipo: raw.tipo === 'serie' ? 'serie' : 'filme',
         status: ['quero_ver', 'assistindo', 'assistidos'].includes(raw.status) ? raw.status : 'quero_ver',
         plataforma: String(raw.plataforma || 'Outro'),
-        temporada: Number(raw.temporada) || 1,
-        ep_atual: Number(raw.ep_atual) || 0,
-        ep_total: Number(raw.ep_total) || 10,
+        temporada: raw.temporada,
+        ep_atual: raw.ep_atual,
+        ep_total: raw.ep_total,
+        seasons: raw.seasons,
         nota_p1: raw.nota_p1 !== '' && raw.nota_p1 !== null && raw.nota_p1 !== undefined ? Number(raw.nota_p1) : '',
         obs_p1: String(raw.obs_p1 || ''),
         nota_p2: raw.nota_p2 !== '' && raw.nota_p2 !== null && raw.nota_p2 !== undefined ? Number(raw.nota_p2) : '',
@@ -1323,6 +1523,7 @@
         criado_em: raw.criado_em || '',
         atualizado_em: raw.atualizado_em || ''
       };
+      return syncSeasonSummaryFields(base);
     }
 
     // Navegação e Filtros
@@ -1416,8 +1617,13 @@
 
     function renderCard(item) {
       const isSeries = item.tipo === 'serie';
-      const remaining = Math.max(0, item.ep_total - item.ep_atual);
-      const pct = item.ep_total > 0 ? Math.min(100, Math.round((item.ep_atual / item.ep_total) * 100)) : 0;
+      const seasons = item.seasons || parseSeasons(item);
+      const activeIdx = getActiveSeasonIndex(seasons);
+      const activeSeason = seasons[activeIdx];
+      const remaining = Math.max(0, activeSeason.total - activeSeason.watched);
+      const pct = activeSeason.total > 0 ? Math.min(100, Math.round((activeSeason.watched / activeSeason.total) * 100)) : 0;
+      const allSeasonsDone = seasons.every(s => s.watched >= s.total);
+      const totalWatchedOverall = seasons.reduce((acc, s) => acc + s.watched, 0);
 
       const p1Score = item.nota_p1 !== '' ? Number(item.nota_p1) : null;
       const p2Score = item.nota_p2 !== '' ? Number(item.nota_p2) : null;
@@ -1427,27 +1633,47 @@
         ? `<span class="badge badge-couple-avg">★ ${((p1Score + p2Score) / 2).toFixed(1)} casal</span>`
         : '';
 
-      const seriesBlock = isSeries ? `
-        <div class="series-box">
-          <div class="series-header">
-            <span class="series-progress-text">T${item.temporada} • Ep. ${item.ep_atual} de ${item.ep_total}</span>
-            <span class="series-remaining ${remaining === 0 ? 'done' : ''}">
-              ${remaining === 0 ? 'Concluída!' : `Faltam ${remaining} ${remaining === 1 ? 'ep' : 'eps'}`}
-            </span>
+      let seriesBlock = '';
+      if (isSeries) {
+        const seasonPillsHtml = seasons.length > 1 ? `
+          <div class="season-pills-row">
+            ${seasons.map((s, idx) => {
+              const isDone = s.watched >= s.total;
+              const isCurr = idx === activeIdx && !isDone;
+              return `<span class="season-pill ${isDone ? 'done' : isCurr ? 'current' : ''}">T${s.num}${isDone ? ' ✓' : ''}</span>`;
+            }).join('')}
           </div>
-          <div class="progress-row">
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-            <div class="ep-stepper">
-              ${item.ep_atual > 0 ? `<button class="btn-ep minus" onclick="adjustEpisode('${item.id}', -1)" title="Voltar 1 episódio">−1</button>` : ''}
-              ${remaining > 0 ? `<button class="btn-ep" onclick="adjustEpisode('${item.id}', 1)">+1 Ep</button>` : ''}
-            </div>
-          </div>
-        </div>
-      ` : '';
+        ` : '';
 
-      // Na aba "Quero ver", oculta blocos de nota vazios para economizar tela no celular
+        const seasonEndPrompt = (allSeasonsDone && item.status !== 'assistidos') ? `
+          <div class="season-end-actions">
+            <button class="btn-next-season" onclick="addNextSeason('${item.id}')">+ Temporada ${seasons.length + 1}</button>
+          </div>
+        ` : '';
+
+        seriesBlock = `
+          <div class="series-box">
+            ${seasonPillsHtml}
+            <div class="series-header">
+              <span class="series-progress-text">T${activeSeason.num} • Ep. ${activeSeason.watched} de ${activeSeason.total}</span>
+              <span class="series-remaining ${remaining === 0 ? 'done' : ''}">
+                ${remaining === 0 ? `T${activeSeason.num} concluída!` : `Faltam ${remaining} ${remaining === 1 ? 'ep' : 'eps'}`}
+              </span>
+            </div>
+            <div class="progress-row">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="ep-stepper">
+                ${totalWatchedOverall > 0 ? `<button class="btn-ep minus" onclick="adjustEpisode('${item.id}', -1)" title="Voltar 1 episódio">−1</button>` : ''}
+                ${!allSeasonsDone ? `<button class="btn-ep" onclick="adjustEpisode('${item.id}', 1)">+1 Ep</button>` : ''}
+              </div>
+            </div>
+            ${seasonEndPrompt}
+          </div>
+        `;
+      }
+
       const showRatings = item.status !== 'quero_ver' || hasAnyRatingOrObs;
       const ratingsBlock = showRatings ? `
         <div class="ratings-grid">
@@ -1547,32 +1773,77 @@
       return html;
     }
 
-    // Ações Rápidas
+    // Ações Rápidas nos Cards
     function adjustEpisode(id, delta) {
       const item = items.find(i => i.id === id);
       if (!item) return;
-      item.ep_atual = Math.max(0, Math.min(item.ep_total, item.ep_atual + delta));
-      if (delta > 0 && item.status === 'quero_ver') {
-        item.status = 'assistindo';
+
+      const seasons = item.seasons;
+      let activeIdx = getActiveSeasonIndex(seasons);
+      let targetSeason = seasons[activeIdx];
+
+      if (delta > 0) {
+        if (targetSeason.watched < targetSeason.total) {
+          targetSeason.watched += 1;
+        }
+        if (item.status === 'quero_ver') {
+          item.status = 'assistindo';
+        }
+      } else {
+        if (targetSeason.watched > 0) {
+          targetSeason.watched -= 1;
+        } else if (activeIdx > 0 && seasons[activeIdx - 1].watched > 0) {
+          activeIdx -= 1;
+          targetSeason = seasons[activeIdx];
+          targetSeason.watched -= 1;
+        }
       }
+
+      syncSeasonSummaryFields(item);
       saveLocalItems();
       render();
       pushToCloud('update', { item });
 
-      if (delta > 0 && item.ep_atual === item.ep_total) {
-        showToast('🎉 Último episódio concluído!');
+      if (delta > 0 && targetSeason.watched === targetSeason.total) {
+        showToast(`🎉 Temporada ${targetSeason.num} concluída!`);
       } else {
-        showToast(`Episódio ${item.ep_atual}/${item.ep_total}`);
+        showToast(`T${targetSeason.num} • Ep. ${targetSeason.watched}/${targetSeason.total}`);
       }
+    }
+
+    function addNextSeason(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      const lastSeason = item.seasons[item.seasons.length - 1];
+      const nextNum = item.seasons.length + 1;
+      const defaultTotal = lastSeason ? lastSeason.total : 10;
+
+      item.seasons.push({
+        num: nextNum,
+        watched: 0,
+        total: defaultTotal
+      });
+
+      syncSeasonSummaryFields(item);
+      saveLocalItems();
+      render();
+      pushToCloud('update', { item });
+      showToast(`Temporada ${nextNum} adicionada (${defaultTotal} eps)`);
     }
 
     function changeStatus(id, newStatus) {
       const item = items.find(i => i.id === id);
       if (!item) return;
       item.status = newStatus;
-      if (newStatus === 'assistidos' && item.tipo === 'serie' && item.ep_atual < item.ep_total) {
-        item.ep_atual = item.ep_total;
+
+      if (newStatus === 'assistidos' && item.tipo === 'serie') {
+        item.seasons.forEach(s => {
+          s.watched = s.total;
+        });
+        syncSeasonSummaryFields(item);
       }
+
       saveLocalItems();
       render();
       pushToCloud('update', { item });
@@ -1602,7 +1873,7 @@
       showToast('Título removido');
     }
 
-    // Modal de Formulário + Seletor de Estrelas em 1 Toque
+    // Modal de Formulário + Editor de Temporadas
     function openFormModal(id = null) {
       document.getElementById('labelP1').textContent = config.name1;
       document.getElementById('labelP2').textContent = config.name2;
@@ -1617,9 +1888,7 @@
         document.getElementById('tipo').value = item.tipo;
         document.getElementById('status').value = item.status;
         document.getElementById('plataforma').value = item.plataforma;
-        document.getElementById('temporada').value = item.temporada;
-        document.getElementById('ep_atual').value = item.ep_atual;
-        document.getElementById('ep_total').value = item.ep_total;
+        modalSeasons = item.seasons.map(s => ({ ...s }));
         setScoreField('p1', item.nota_p1);
         setScoreField('p2', item.nota_p2);
         document.getElementById('obs_p1').value = item.obs_p1;
@@ -1630,14 +1899,13 @@
         document.getElementById('itemId').value = '';
         document.getElementById('itemForm').reset();
         document.getElementById('status').value = currentTab;
-        document.getElementById('temporada').value = 1;
-        document.getElementById('ep_atual').value = 0;
-        document.getElementById('ep_total').value = 10;
+        modalSeasons = [{ num: 1, watched: 0, total: 10 }];
         setScoreField('p1', '');
         setScoreField('p2', '');
         delBtn.style.display = 'none';
       }
 
+      renderModalSeasons();
       toggleSeriesFields();
       document.getElementById('formModal').classList.add('open');
     }
@@ -1645,6 +1913,63 @@
     function toggleSeriesFields() {
       const isSeries = document.getElementById('tipo').value === 'serie';
       document.getElementById('seriesFields').style.display = isSeries ? 'flex' : 'none';
+    }
+
+    function renderModalSeasons() {
+      const container = document.getElementById('seasonRowsList');
+      container.innerHTML = modalSeasons.map((s, idx) => {
+        const isDone = s.watched >= s.total;
+        return `
+          <div class="season-row">
+            <button type="button" class="season-check-btn ${isDone ? 'checked' : ''}" onclick="toggleModalSeasonDone(${idx})" title="Concluir temporada">
+              ${isDone ? '✓' : ''}
+            </button>
+            <span class="season-tag">T${idx + 1}</span>
+            <input type="number" class="season-num-input" min="0" max="${s.total}" value="${s.watched}" onchange="updateModalSeasonVal(${idx}, 'watched', this.value)" aria-label="Episódios assistidos" />
+            <span class="season-sep">de</span>
+            <input type="number" class="season-num-input" min="1" value="${s.total}" onchange="updateModalSeasonVal(${idx}, 'total', this.value)" aria-label="Total de episódios" />
+            ${modalSeasons.length > 1 ? `<button type="button" class="season-remove-btn" onclick="removeModalSeason(${idx})" title="Remover temporada">✕</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleModalSeasonDone(idx) {
+      const s = modalSeasons[idx];
+      if (!s) return;
+      s.watched = s.watched >= s.total ? 0 : s.total;
+      renderModalSeasons();
+    }
+
+    function updateModalSeasonVal(idx, field, rawVal) {
+      const s = modalSeasons[idx];
+      if (!s) return;
+      const val = Number(rawVal);
+      if (field === 'total') {
+        s.total = Math.max(1, isNaN(val) ? 10 : val);
+        if (s.watched > s.total) s.watched = s.total;
+      } else {
+        s.watched = Math.max(0, Math.min(s.total, isNaN(val) ? 0 : val));
+      }
+      renderModalSeasons();
+    }
+
+    function addModalSeason() {
+      const prev = modalSeasons[modalSeasons.length - 1];
+      const defaultTotal = prev ? prev.total : 10;
+      modalSeasons.push({
+        num: modalSeasons.length + 1,
+        watched: 0,
+        total: defaultTotal
+      });
+      renderModalSeasons();
+    }
+
+    function removeModalSeason(idx) {
+      if (modalSeasons.length <= 1) return;
+      modalSeasons.splice(idx, 1);
+      modalSeasons.forEach((s, i) => { s.num = i + 1; });
+      renderModalSeasons();
     }
 
     function selectStar(person, starNum) {
@@ -1696,6 +2021,11 @@
       e.preventDefault();
       const id = document.getElementById('itemId').value;
       const isNew = !id;
+      const normalizedSeasons = modalSeasons.map((s, idx) => ({
+        num: idx + 1,
+        watched: Math.max(0, Math.min(s.total, Number(s.watched) || 0)),
+        total: Math.max(1, Number(s.total) || 10)
+      }));
 
       const itemObj = normalizeItem({
         id: id || 'item_' + Date.now(),
@@ -1703,9 +2033,7 @@
         tipo: document.getElementById('tipo').value,
         status: document.getElementById('status').value,
         plataforma: document.getElementById('plataforma').value,
-        temporada: document.getElementById('temporada').value,
-        ep_atual: document.getElementById('ep_atual').value,
-        ep_total: document.getElementById('ep_total').value,
+        seasons: normalizedSeasons,
         nota_p1: document.getElementById('nota_p1').value,
         obs_p1: document.getElementById('obs_p1').value.trim(),
         nota_p2: document.getElementById('nota_p2').value,
@@ -1751,6 +2079,11 @@
           ? candidates[Math.floor(Math.random() * candidates.length)]
           : chosen;
 
+        const firstSeason = (preview.seasons && preview.seasons[0]) || { total: preview.ep_total };
+        const seasonInfo = preview.seasons && preview.seasons.length > 1
+          ? `${preview.seasons.length} temporadas cadastradas`
+          : `T1 • ${firstSeason.total} episódios`;
+
         resultEl.innerHTML = `
           <span class="badge ${preview.tipo === 'serie' ? 'badge-serie' : 'badge-filme'}">
             ${preview.tipo === 'serie' ? '📺 Série' : '🎬 Filme'} • ${escapeHtml(preview.plataforma)}
@@ -1758,7 +2091,7 @@
           <h3 style="font-size:1.32rem; font-weight:800; opacity:${ticks < totalTicks ? '0.65' : '1'}; transition: opacity 0.15s;">
             ${escapeHtml(preview.titulo)}
           </h3>
-          ${preview.tipo === 'serie' ? `<span style="font-size:0.82rem; color:var(--text-muted);">T${preview.temporada} • ${preview.ep_total} episódios</span>` : ''}
+          ${preview.tipo === 'serie' ? `<span style="font-size:0.82rem; color:var(--text-muted);">${seasonInfo}</span>` : ''}
         `;
 
         if (ticks >= totalTicks) {
