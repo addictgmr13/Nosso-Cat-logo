@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nosso Catálogo • Filmes & Séries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elevated: #141821;
+      --bg-card: #181d28;
+      --bg-input: #10131b;
+      --border: #262d3d;
+      --text: #f3f5f9;
+      --text-muted: #94a0b8;
+      --primary: #e50914;
+      --primary-hover: #ff1f2c;
+      --accent: #f5c518;
+      --success: #10b981;
+      --info: #3b82f6;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f0f3f8;
+      --border: #dde3ee;
+      --text: #111827;
+      --text-muted: #5b667a;
+      --primary: #dc2626;
+      --primary-hover: #b91c1c;
+      --accent: #d97706;
+      --success: #059669;
+      --info: #2563eb;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .sync-dot.syncing {
+      background: var(--accent);
+      animation: pulse 1s infinite;
+    }
+
+    .sync-dot.offline {
+      background: #f97316;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Container */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+    }
+
+    .tab-count {
+      font-size: 0.7rem;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    /* Filters & Roulette */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input, .select-filter, .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus, .select-filter:focus, .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .roulette-banner {
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.14), rgba(245, 197, 24, 0.14));
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .roulette-banner span {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .btn-roulette {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Cards */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-filme {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+    }
+
+    [data-theme="light"] .badge-filme {
+      color: #1d4ed8;
+    }
+
+    .badge-serie {
+      background: rgba(168, 85, 247, 0.16);
+      color: #c084fc;
+    }
+
+    [data-theme="light"] .badge-serie {
+      color: #7e22ce;
+    }
+
+    .badge-platform {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-menu {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn.danger:hover {
+      color: #ef4444;
+      border-color: #ef4444;
+    }
+
+    /* Series Progress */
+    .series-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .series-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .series-progress-text {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .series-remaining {
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 197, 24, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .series-remaining.done {
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-plus-ep {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-plus-ep:active {
+      transform: scale(0.95);
+    }
+
+    /* Side-by-Side Ratings */
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rating-person {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .rating-person:hover {
+      border-color: var(--accent);
+    }
+
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .person-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .person-score {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stars-display {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .person-obs {
+      font-size: 0.76rem;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .person-obs.empty {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.72rem;
+    }
+
+    /* Card Footer Actions */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .action-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .action-btn.primary-soft {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--success);
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 40;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fab:active {
+      transform: scale(0.96);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: slideUp 0.22s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal {
+        border-radius: 20px;
+        padding: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rating-editor-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .score-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg-input);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .score-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 62px;
+      font-size: 15px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 18px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state strong {
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 60;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎬 Nosso Catálogo</h1>
+        <div class="sync-badge" id="syncStatus" onclick="syncFromCloud()" title="Toque para atualizar">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Conectando...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema">
+          🌙
+        </button>
+        <button class="icon-btn" onclick="openSettings()" title="Configurações" aria-label="Configurações">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Abas de Status -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="quero_ver" onclick="setTab('quero_ver')">
+        <span>🍿 Quero ver</span>
+        <span class="tab-count" id="count-quero_ver">0 itens</span>
+      </button>
+      <button class="tab-btn" data-tab="assistindo" onclick="setTab('assistindo')">
+        <span>▶️ Assistindo</span>
+        <span class="tab-count" id="count-assistindo">0 itens</span>
+      </button>
+      <button class="tab-btn" data-tab="assistidos" onclick="setTab('assistidos')">
+        <span>✅ Assistidos</span>
+        <span class="tab-count" id="count-assistidos">0 itens</span>
+      </button>
+    </div>
+
+    <!-- Busca e Filtros -->
+    <div class="controls">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar filme ou série..." oninput="render()" />
+        <select id="platformFilter" class="select-filter" style="max-width: 145px;" onchange="render()">
+          <option value="all">Onde ver</option>
+          <option value="Netflix">Netflix</option>
+          <option value="Prime Video">Prime Video</option>
+          <option value="Max">Max</option>
+          <option value="Disney+">Disney+</option>
+          <option value="Apple TV+">Apple TV+</option>
+          <option value="Globoplay">Globoplay</option>
+          <option value="Paramount+">Paramount+</option>
+          <option value="Crunchyroll">Crunchyroll</option>
+          <option value="Cinema">Cinema</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip active" data-type="all" onclick="setTypeFilter('all')">Todos</button>
+        <button class="chip" data-type="filme" onclick="setTypeFilter('filme')">🎬 Filmes</button>
+        <button class="chip" data-type="serie" onclick="setTypeFilter('serie')">📺 Séries</button>
+      </div>
+
+      <!-- Banner de Sorteio (visível na aba Quero ver) -->
+      <div class="roulette-banner" id="rouletteBanner">
+        <span>Indecisos sobre o que assistir hoje?</span>
+        <button class="btn-roulette" onclick="drawRandomItem()">🎲 Sortear título</button>
+      </div>
+    </div>
+
+    <!-- Lista de Cards -->
+    <div class="cards-list" id="cardsList"></div>
+  </main>
+
+  <button class="fab" onclick="openFormModal()">+ Adicionar</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal Adicionar / Editar -->
+  <div class="modal-backdrop" id="formModal" onclick="closeOnBackdrop(event, 'formModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Novo Título</h2>
+        <button class="icon-btn" onclick="closeModal('formModal')">✕</button>
+      </div>
+
+      <form id="itemForm" onsubmit="saveItem(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="hidden" id="itemId" />
+
+        <div class="form-group">
+          <label class="form-label">Nome do Filme ou Série *</label>
+          <input type="text" id="titulo" class="form-input" placeholder="Ex: Ruptura, Interestelar..." required />
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select id="tipo" class="form-select" onchange="toggleSeriesFields()">
+              <option value="filme">🎬 Filme</option>
+              <option value="serie">📺 Série</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="status" class="form-select">
+              <option value="quero_ver">🍿 Quero ver</option>
+              <option value="assistindo">▶️ Assistindo agora</option>
+              <option value="assistidos">✅ Já assistimos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Onde assistir</label>
+          <select id="plataforma" class="form-select">
+            <option value="Netflix">Netflix</option>
+            <option value="Prime Video">Prime Video</option>
+            <option value="Max">Max</option>
+            <option value="Disney+">Disney+</option>
+            <option value="Apple TV+">Apple TV+</option>
+            <option value="Globoplay">Globoplay</option>
+            <option value="Paramount+">Paramount+</option>
+            <option value="Crunchyroll">Crunchyroll</option>
+            <option value="Cinema">Cinema</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+
+        <!-- Campos exclusivos para Série -->
+        <div id="seriesFields" style="display:none; flex-direction:column; gap:8px; background:var(--bg-input); padding:12px; border-radius:14px; border:1px solid var(--border);">
+          <span class="form-label" style="color:var(--text);">Controle de Episódios</span>
+          <div class="three-col">
+            <div class="form-group">
+              <label class="form-label">Temporada</label>
+              <input type="number" id="temporada" class="form-input" min="1" value="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ep. Assistido</label>
+              <input type="number" id="ep_atual" class="form-input" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Eps.</label>
+              <input type="number" id="ep_total" class="form-input" min="1" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Avaliações Lado a Lado -->
+        <div class="form-group">
+          <label class="form-label">Notas (1 a 5, com meio ponto) e Observação Opcional</label>
+          <div class="two-col">
+            <!-- Pessoa 1 -->
+            <div class="rating-editor-box">
+              <strong id="labelP1" style="font-size:0.84rem;">Flávio</strong>
+              <div class="score-stepper">
+                <button type="button" class="step-btn" onclick="adjustScore('p1', -0.5)">−</button>
+                <span class="score-val" id="scoreDisplayP1">Sem nota</span>
+                <button type="button" class="step-btn" onclick="adjustScore('p1', 0.5)">+</button>
+              </div>
+              <input type="hidden" id="nota_p1" value="" />
+              <textarea id="obs_p1" class="form-textarea" placeholder="Observação (opcional)..."></textarea>
+            </div>
+
+            <!-- Pessoa 2 -->
+            <div class="rating-editor-box">
+              <strong id="labelP2" style="font-size:0.84rem;">Gabriela</strong>
+              <div class="score-stepper">
+                <button type="button" class="step-btn" onclick="adjustScore('p2', -0.5)">−</button>
+                <span class="score-val" id="scoreDisplayP2">Sem nota</span>
+                <button type="button" class="step-btn" onclick="adjustScore('p2', 0.5)">+</button>
+              </div>
+              <input type="hidden" id="nota_p2" value="" />
+              <textarea id="obs_p2" class="form-textarea" placeholder="Observação (opcional)..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sorteio -->
+  <div class="modal-backdrop" id="rouletteModal" onclick="closeOnBackdrop(event, 'rouletteModal')">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-header">
+        <h2>🎲 Título Sorteado</h2>
+        <button class="icon-btn" onclick="closeModal('rouletteModal')">✕</button>
+      </div>
+      <div id="rouletteResult" style="padding: 14px 6px; display:flex; flex-direction:column; gap:10px; align-items:center;"></div>
+      <div class="two-col">
+        <button class="action-btn" onclick="drawRandomItem()">🔄 Sortear outro</button>
+        <button class="btn-submit" id="rouletteStartBtn">▶️ Assistir agora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Configurações -->
+  <div class="modal-backdrop" id="settingsModal" onclick="closeOnBackdrop(event, 'settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ Configurações</h2>
+        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label class="form-label">Nome 1</label>
+          <input type="text" id="cfgName1" class="form-input" placeholder="Flávio" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nome 2</label>
+          <input type="text" id="cfgName2" class="form-input" placeholder="Gabriela" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">URL do Google Apps Script (Sincronização)</label>
+        <input type="url" id="cfgScriptUrl" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color:var(--text-muted); font-size:0.74rem; line-height:1.35;">
+          Conectado automaticamente à planilha do casal. Altere apenas se criar uma nova implantação.
+        </small>
+      </div>
+
+      <button class="btn-submit" onclick="saveSettings()">Salvar Configurações</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUCKQHkj_kQz_SNTNEY1UZLYI1f-4cpfVvRf88v6axhmQXvUb2ODbnajPTN96jGuC5RQ/exec";
+
+    const STORAGE_KEY = 'nosso_catalogo_items_v1';
+    const CONFIG_KEY = 'nosso_catalogo_config_v1';
+
+    let items = [];
+    let currentTab = 'quero_ver';
+    let currentTypeFilter = 'all';
+    let config = {
+      name1: 'Flávio',
+      name2: 'Gabriela',
+      scriptUrl: DEFAULT_SCRIPT_URL,
+      theme: 'dark'
+    };
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      loadConfig();
+      applyTheme(config.theme);
+      loadLocalItems();
+      render();
+      syncFromCloud();
+    });
+
+    // Atualiza automaticamente ao reabrir a aba no celular
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncFromCloud();
+      }
+    });
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+        if (saved) {
+          config = {
+            ...config,
+            ...saved,
+            scriptUrl: saved.scriptUrl || DEFAULT_SCRIPT_URL
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      const n1 = document.getElementById('cfgName1').value.trim() || 'Flávio';
+      const n2 = document.getElementById('cfgName2').value.trim() || 'Gabriela';
+      const url = document.getElementById('cfgScriptUrl').value.trim();
+
+      config.name1 = n1;
+      config.name2 = n2;
+      config.scriptUrl = url || DEFAULT_SCRIPT_URL;
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+
+      closeModal('settingsModal');
+      render();
+      showToast('Configurações salvas!');
+      syncFromCloud();
+    }
+
+    function openSettings() {
+      document.getElementById('cfgName1').value = config.name1;
+      document.getElementById('cfgName2').value = config.name2;
+      document.getElementById('cfgScriptUrl').value = config.scriptUrl;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    // Tema Claro / Escuro
+    function toggleTheme() {
+      const next = config.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      config.theme = next;
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Persistência Local + Nuvem (Google Sheets)
+    function loadLocalItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) items = JSON.parse(raw);
+      } catch (e) {
+        items = [];
+      }
+    }
+
+    function saveLocalItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function setSyncState(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      dot.className = 'sync-dot ' + (state === 'syncing' ? 'syncing' : state === 'offline' ? 'offline' : '');
+      label.textContent = text;
+    }
+
+    async function syncFromCloud() {
+      if (!config.scriptUrl) {
+        setSyncState('offline', 'Modo Local (configure em ⚙️)');
+        return;
+      }
+      setSyncState('syncing', 'Sincronizando...');
+      try {
+        const res = await fetch(config.scriptUrl);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.items)) {
+          items = data.items.map(normalizeItem);
+          saveLocalItems();
+          render();
+          const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          setSyncState('ok', `Sincronizado às ${now}`);
+        } else {
+          setSyncState('offline', 'Erro ao ler planilha');
+        }
+      } catch (err) {
+        setSyncState('offline', 'Sem conexão (usando cache)');
+      }
+    }
+
+    async function pushToCloud(action, payloadObj) {
+      if (!config.scriptUrl) return;
+      setSyncState('syncing', 'Salvando na planilha...');
+      try {
+        const res = await fetch(config.scriptUrl, {
+          method: 'POST',
+          body: JSON.stringify({ action, ...payloadObj })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          setSyncState('ok', `Sincronizado às ${now}`);
+        } else {
+          setSyncState('offline', 'Falha ao salvar na nuvem');
+        }
+      } catch (err) {
+        setSyncState('offline', 'Salvo localmente (offline)');
+      }
+    }
+
+    function normalizeItem(raw) {
+      return {
+        id: String(raw.id),
+        titulo: String(raw.titulo || ''),
+        tipo: raw.tipo === 'serie' ? 'serie' : 'filme',
+        status: ['quero_ver', 'assistindo', 'assistidos'].includes(raw.status) ? raw.status : 'quero_ver',
+        plataforma: String(raw.plataforma || 'Outro'),
+        temporada: Number(raw.temporada) || 1,
+        ep_atual: Number(raw.ep_atual) || 0,
+        ep_total: Number(raw.ep_total) || 10,
+        nota_p1: raw.nota_p1 !== '' && raw.nota_p1 !== null && raw.nota_p1 !== undefined ? Number(raw.nota_p1) : '',
+        obs_p1: String(raw.obs_p1 || ''),
+        nota_p2: raw.nota_p2 !== '' && raw.nota_p2 !== null && raw.nota_p2 !== undefined ? Number(raw.nota_p2) : '',
+        obs_p2: String(raw.obs_p2 || ''),
+        criado_em: raw.criado_em || '',
+        atualizado_em: raw.atualizado_em || ''
+      };
+    }
+
+    // Navegação e Filtros
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('rouletteBanner').style.display = tab === 'quero_ver' ? 'flex' : 'none';
+      render();
+    }
+
+    function setTypeFilter(type) {
+      currentTypeFilter = type;
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.type === type);
+      });
+      render();
+    }
+
+    function getFilteredItems(tabOverride = null) {
+      const targetTab = tabOverride || currentTab;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const platform = document.getElementById('platformFilter').value;
+
+      return items.filter(item => {
+        if (item.status !== targetTab) return false;
+        if (currentTypeFilter !== 'all' && item.tipo !== currentTypeFilter) return false;
+        if (platform !== 'all' && item.plataforma !== platform) return false;
+        if (query && !item.titulo.toLowerCase().includes(query)) return false;
+        return true;
+      });
+    }
+
+    // Renderização Principal
+    function render() {
+      ['quero_ver', 'assistindo', 'assistidos'].forEach(st => {
+        const count = items.filter(i => i.status === st).length;
+        document.getElementById(`count-${st}`).textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
+      });
+
+      const listEl = document.getElementById('cardsList');
+      const filtered = getFilteredItems();
+
+      if (filtered.length === 0) {
+        const emptyMsgs = {
+          quero_ver: ['Nenhum título na lista de desejos', 'Toque em "+ Adicionar" para salvar o próximo filme ou série.'],
+          assistindo: ['Nada em andamento no momento', 'Mova uma série ou filme de "Quero ver" para acompanhar aqui.'],
+          assistidos: ['Nenhum título finalizado ainda', 'Quando terminarem de assistir, avaliem lado a lado aqui!']
+        };
+        const [title, sub] = emptyMsgs[currentTab];
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2rem;">🍿</div>
+            <strong>${title}</strong>
+            <p style="font-size:0.84rem; max-width:290px;">${sub}</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => renderCard(item)).join('');
+    }
+
+    function renderCard(item) {
+      const isSeries = item.tipo === 'serie';
+      const remaining = Math.max(0, item.ep_total - item.ep_atual);
+      const pct = item.ep_total > 0 ? Math.min(100, Math.round((item.ep_atual / item.ep_total) * 100)) : 0;
+
+      const seriesBlock = isSeries ? `
+        <div class="series-box">
+          <div class="series-header">
+            <span class="series-progress-text">T${item.temporada} • Ep. ${item.ep_atual} de ${item.ep_total}</span>
+            <span class="series-remaining ${remaining === 0 ? 'done' : ''}">
+              ${remaining === 0 ? 'Temporada concluída!' : `Faltam ${remaining} ${remaining === 1 ? 'episódio' : 'episódios'}`}
+            </span>
+          </div>
+          <div class="progress-row">
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            ${remaining > 0 ? `<button class="btn-plus-ep" onclick="incrementEpisode('${item.id}')">+1 Ep</button>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      const p1Score = item.nota_p1 !== '' ? Number(item.nota_p1) : null;
+      const p2Score = item.nota_p2 !== '' ? Number(item.nota_p2) : null;
+
+      const ratingsBlock = `
+        <div class="ratings-grid">
+          <div class="rating-person" onclick="openFormModal('${item.id}')" title="Toque para avaliar">
+            <div class="person-header">
+              <span class="person-name">${escapeHtml(config.name1)}</span>
+              <span class="person-score">${p1Score !== null ? `★ ${p1Score.toFixed(1)}` : '—'}</span>
+            </div>
+            <div class="stars-display">${renderStarsSvg(p1Score, item.id + '_1')}</div>
+            <div class="person-obs ${item.obs_p1 ? '' : 'empty'}">
+              ${item.obs_p1 ? escapeHtml(item.obs_p1) : 'Sem observação'}
+            </div>
+          </div>
+
+          <div class="rating-person" onclick="openFormModal('${item.id}')" title="Toque para avaliar">
+            <div class="person-header">
+              <span class="person-name">${escapeHtml(config.name2)}</span>
+              <span class="person-score">${p2Score !== null ? `★ ${p2Score.toFixed(1)}` : '—'}</span>
+            </div>
+            <div class="stars-display">${renderStarsSvg(p2Score, item.id + '_2')}</div>
+            <div class="person-obs ${item.obs_p2 ? '' : 'empty'}">
+              ${item.obs_p2 ? escapeHtml(item.obs_p2) : 'Sem observação'}
+            </div>
+          </div>
+        </div>
+      `;
+
+      let footerActions = '';
+      if (item.status === 'quero_ver') {
+        footerActions = `
+          <div class="card-actions">
+            <button class="action-btn" onclick="changeStatus('${item.id}', 'assistindo')">▶️ Assistir agora</button>
+            <button class="action-btn primary-soft" onclick="changeStatus('${item.id}', 'assistidos')">✅ Já assistimos</button>
+          </div>
+        `;
+      } else if (item.status === 'assistindo') {
+        footerActions = `
+          <div class="card-actions">
+            <button class="action-btn primary-soft" onclick="changeStatus('${item.id}', 'assistidos')">✅ Marcar como assistido</button>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="badges">
+                <span class="badge ${isSeries ? 'badge-serie' : 'badge-filme'}">
+                  ${isSeries ? '📺 Série' : '🎬 Filme'}
+                </span>
+                <span class="badge badge-platform">${escapeHtml(item.plataforma)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(item.titulo)}</h3>
+            </div>
+            <div class="card-menu">
+              <button class="mini-icon-btn" onclick="openFormModal('${item.id}')" title="Editar">✏️</button>
+              <button class="mini-icon-btn danger" onclick="deleteItem('${item.id}')" title="Excluir">🗑️</button>
+            </div>
+          </div>
+
+          ${seriesBlock}
+          ${ratingsBlock}
+          ${footerActions}
+        </article>
+      `;
+    }
+
+    function renderStarsSvg(score, uid) {
+      const val = score || 0;
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        let fill = '#334155';
+        if (val >= i) {
+          fill = '#f5c518';
+        } else if (val >= i - 0.5) {
+          const gradId = `half_${uid}_${i}`;
+          html += `
+            <svg width="14" height="14" viewBox="0 0 24 24">
+              <defs>
+                <linearGradient id="${gradId}">
+                  <stop offset="50%" stop-color="#f5c518"/>
+                  <stop offset="50%" stop-color="#334155"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#${gradId})" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>`;
+          continue;
+        }
+        html += `
+          <svg width="14" height="14" viewBox="0 0 24 24">
+            <path fill="${fill}" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>`;
+      }
+      return html;
+    }
+
+    // Ações Rápidas nos Cards
+    function incrementEpisode(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.ep_atual = Math.min(item.ep_total, item.ep_atual + 1);
+      if (item.status === 'quero_ver') {
+        item.status = 'assistindo';
+      }
+      saveLocalItems();
+      render();
+      pushToCloud('update', { item });
+
+      if (item.ep_atual === item.ep_total) {
+        showToast('🎉 Último episódio concluído!');
+      } else {
+        showToast(`Episódio ${item.ep_atual}/${item.ep_total} salvo!`);
+      }
+    }
+
+    function changeStatus(id, newStatus) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      if (newStatus === 'assistidos' && item.tipo === 'serie' && item.ep_atual < item.ep_total) {
+        item.ep_atual = item.ep_total;
+      }
+      saveLocalItems();
+      render();
+      pushToCloud('update', { item });
+
+      const labels = {
+        assistindo: 'Movido para Assistindo!',
+        assistidos: 'Marcado como Já assistimos!'
+      };
+      showToast(labels[newStatus] || 'Status atualizado!');
+
+      if (newStatus === 'assistidos') {
+        openFormModal(id);
+      }
+    }
+
+    function deleteItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      if (!confirm(`Remover "${item.titulo}" da lista?`)) return;
+
+      items = items.filter(i => i.id !== id);
+      saveLocalItems();
+      render();
+      pushToCloud('delete', { id });
+      showToast('Item removido');
+    }
+
+    // Modal de Formulário (Adicionar / Editar)
+    function openFormModal(id = null) {
+      document.getElementById('labelP1').textContent = config.name1;
+      document.getElementById('labelP2').textContent = config.name2;
+
+      if (id) {
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+        document.getElementById('modalTitle').textContent = 'Editar Título';
+        document.getElementById('itemId').value = item.id;
+        document.getElementById('titulo').value = item.titulo;
+        document.getElementById('tipo').value = item.tipo;
+        document.getElementById('status').value = item.status;
+        document.getElementById('plataforma').value = item.plataforma;
+        document.getElementById('temporada').value = item.temporada;
+        document.getElementById('ep_atual').value = item.ep_atual;
+        document.getElementById('ep_total').value = item.ep_total;
+        setScoreField('p1', item.nota_p1);
+        setScoreField('p2', item.nota_p2);
+        document.getElementById('obs_p1').value = item.obs_p1;
+        document.getElementById('obs_p2').value = item.obs_p2;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Adicionar Filme ou Série';
+        document.getElementById('itemId').value = '';
+        document.getElementById('itemForm').reset();
+        document.getElementById('status').value = currentTab;
+        document.getElementById('temporada').value = 1;
+        document.getElementById('ep_atual').value = 0;
+        document.getElementById('ep_total').value = 10;
+        setScoreField('p1', '');
+        setScoreField('p2', '');
+      }
+
+      toggleSeriesFields();
+      document.getElementById('formModal').classList.add('open');
+    }
+
+    function toggleSeriesFields() {
+      const isSeries = document.getElementById('tipo').value === 'serie';
+      document.getElementById('seriesFields').style.display = isSeries ? 'flex' : 'none';
+    }
+
+    function setScoreField(person, val) {
+      const input = document.getElementById(`nota_${person}`);
+      const display = document.getElementById(person === 'p1' ? 'scoreDisplayP1' : 'scoreDisplayP2');
+      if (val === '' || val === null || val === undefined || isNaN(val)) {
+        input.value = '';
+        display.textContent = 'Sem nota';
+      } else {
+        const num = Number(val);
+        input.value = num;
+        display.textContent = `★ ${num.toFixed(1)}`;
+      }
+    }
+
+    function adjustScore(person, delta) {
+      const input = document.getElementById(`nota_${person}`);
+      const current = input.value === '' ? null : Number(input.value);
+
+      if (current === null) {
+        setScoreField(person, delta > 0 ? 1.0 : 5.0);
+        return;
+      }
+
+      const next = current + delta;
+      if (next < 1.0 || next > 5.0) {
+        setScoreField(person, '');
+      } else {
+        setScoreField(person, next);
+      }
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('itemId').value;
+      const isNew = !id;
+
+      const itemObj = normalizeItem({
+        id: id || 'item_' + Date.now(),
+        titulo: document.getElementById('titulo').value.trim(),
+        tipo: document.getElementById('tipo').value,
+        status: document.getElementById('status').value,
+        plataforma: document.getElementById('plataforma').value,
+        temporada: document.getElementById('temporada').value,
+        ep_atual: document.getElementById('ep_atual').value,
+        ep_total: document.getElementById('ep_total').value,
+        nota_p1: document.getElementById('nota_p1').value,
+        obs_p1: document.getElementById('obs_p1').value.trim(),
+        nota_p2: document.getElementById('nota_p2').value,
+        obs_p2: document.getElementById('obs_p2').value.trim()
+      });
+
+      if (isNew) {
+        items.unshift(itemObj);
+      } else {
+        const idx = items.findIndex(i => i.id === id);
+        if (idx !== -1) items[idx] = itemObj;
+      }
+
+      saveLocalItems();
+      closeModal('formModal');
+      setTab(itemObj.status);
+      pushToCloud(isNew ? 'create' : 'update', { item: itemObj });
+      showToast(isNew ? 'Adicionado ao catálogo!' : 'Alterações salvas!');
+    }
+
+    // Sorteador (Roleta)
+    function drawRandomItem() {
+      const candidates = getFilteredItems('quero_ver');
+      if (candidates.length === 0) {
+        showToast('Nenhum título disponível nesse filtro para sortear!');
+        return;
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      const resultEl = document.getElementById('rouletteResult');
+      resultEl.innerHTML = `
+        <span class="badge ${chosen.tipo === 'serie' ? 'badge-serie' : 'badge-filme'}">
+          ${chosen.tipo === 'serie' ? '📺 Série' : '🎬 Filme'} • ${escapeHtml(chosen.plataforma)}
+        </span>
+        <h3 style="font-size:1.35rem; font-weight:800;">${escapeHtml(chosen.titulo)}</h3>
+        ${chosen.tipo === 'serie' ? `<span style="font-size:0.84rem; color:var(--text-muted);">T${chosen.temporada} • ${chosen.ep_total} episódios</span>` : ''}
+      `;
+
+      document.getElementById('rouletteStartBtn').onclick = () => {
+        closeModal('rouletteModal');
+        changeStatus(chosen.id, 'assistindo');
+      };
+
+      document.getElementById('rouletteModal').classList.add('open');
+    }
+
+    // Utilitários
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
